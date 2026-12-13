@@ -68,15 +68,25 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
+      name: "Plus Jakarta Sans",
+      cssVariable: "--font-sans",
+      provider: fontProviders.google(),
+      fallbacks: ["sans-serif"],
+      weights: ["400", "700"],
+      styles: ["normal", "italic"],
+      formats: ["woff2"],
+    },
+    {
+      name: "JetBrains Mono",
+      cssVariable: "--font-mono",
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
+      weights: ["400", "700"],
       styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+      formats: ["woff2"],
     },
   ],
+
   env: {
     schema: {
       PUBLIC_GOOGLE_SITE_VERIFICATION: envField.string({
