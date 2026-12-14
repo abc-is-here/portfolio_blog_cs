@@ -181,15 +181,17 @@ const { socials } = config;
 </Layout>
 
 <script>
-  let aboutTypeTimer;
+  let aboutTypeTimer: number | undefined;
 
-  const terminalData = {
+  type TerminalTab = "whoami" | "stack" | "mission";
+
+  const terminalData: Record<TerminalTab, { cmd: string; output: string }> = {
     whoami: {
       cmd: "cat whoami.json",
       output: [
         "{",
         '  "name": "Abhay Gupta",',
-        '  "role": "Developer & Aspiring Ethical Hacker",',
+        '  "role": "Developer & Aspiring Security Researcher",',
         '  "interests": ["AppSec", "CTFs", "Python Tooling", "Godot Engine"],',
         '  "status": "Shipping weekly cybersecurity logs & open-source tools"',
         "}",
@@ -198,8 +200,8 @@ const { socials } = config;
     stack: {
       cmd: "./check_stack.sh",
       output: [
-        "[+] Languages   : Python, JavaScript, GDScript, Bash",
-        "[+] Web & UI    : Astro, SvelteKit, Tailwind CSS, HTML, Figma, Canva, Bootstrap, React",
+        "[+] Languages   : Python, JavaScript/TypeScript, GDScript, C++, Bash",
+        "[+] Web & UI    : Astro, SvelteKit, Tailwind CSS, HTML/HTTP internals",
         "[+] Security    : Burp Suite, Nmap, Wireshark, Linux CLI, PicoCTF",
         "[+] Game Engine : Godot (2D/3D mechanics, custom shaders, networking)",
       ].join("\n"),
@@ -207,14 +209,14 @@ const { socials } = config;
     mission: {
       cmd: "cat mission.txt",
       output: [
-        "> Goal: Build strong offensive & defensive security skills.",
+        "> Goal: Build strong, verifiable offensive & defensive security skills.",
         "> Method: Turn existing software & game dev experience into security tools,",
         "> document every CTF solve, and publish weekly progress logs.",
       ].join("\n"),
     },
   };
 
-  function typeTerminalOutput(key) {
+  function typeTerminalOutput(key: TerminalTab) {
     if (aboutTypeTimer) clearTimeout(aboutTypeTimer);
 
     const cmdEl = document.getElementById("term-command");
@@ -239,12 +241,14 @@ const { socials } = config;
   }
 
   function initAboutTerminal() {
-    const buttons = document.querySelectorAll(".term-tab");
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".term-tab");
     if (!buttons.length) return;
 
     buttons.forEach(btn => {
       btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-cmd") || "whoami";
+        const rawKey = btn.getAttribute("data-cmd");
+        const key: TerminalTab =
+          rawKey === "stack" || rawKey === "mission" ? rawKey : "whoami";
 
         buttons.forEach(b => {
           b.className =
