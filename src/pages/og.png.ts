@@ -35,7 +35,7 @@ export const GET: APIRoute = async context => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontFamily: "Plus Jakarta Sans",
+          fontFamily: "Space Grotesk",
         },
         children: [
           {
@@ -154,13 +154,13 @@ export const GET: APIRoute = async context => {
       embedFont: true,
       fonts: [
         {
-          name: "Google Sans Code",
+          name: "Space Grotesk",
           data: regularData,
           weight: 400,
           style: "normal",
         },
         {
-          name: "Google Sans Code",
+          name: "Space Grotesk",
           data: boldData,
           weight: 700,
           style: "normal",

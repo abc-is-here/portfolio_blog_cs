@@ -13,7 +13,7 @@ const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 const { title, description, ...props } = data;
 ---
 
-<li class="my-6">
+<li class="my-4 rounded-xl border border-border bg-muted/20 p-5 transition duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-muted/35">
   <a
     href={getPostUrl(id, filePath, Astro.currentLocale)}
     class:list={[

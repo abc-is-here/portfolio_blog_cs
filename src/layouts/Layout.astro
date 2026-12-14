@@ -115,6 +115,111 @@ const rssHref = getAssetPath("rss.xml");
 
     <CustomHead {title} {description} />
   </head>
+
+<svg class="hidden" aria-hidden="true">
+  <defs>
+    <filter id="rgb-glitch-filter" x="-5%" y="0%" width="110%" height="100%">
+
+      <feColorMatrix
+        in="SourceGraphic"
+        type="matrix"
+        values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="red"
+      />
+      <feOffset in="red" dx="-5" dy="0" result="red-shifted" />
+
+      <feColorMatrix
+        in="SourceGraphic"
+        type="matrix"
+        values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="green"
+      />
+
+      <feColorMatrix
+        in="SourceGraphic"
+        type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+        result="blue"
+      />
+      <feOffset in="blue" dx="5" dy="0" result="blue-shifted" />
+
+      <feBlend mode="screen" in="red-shifted" in2="green" result="rg" />
+      <feBlend mode="screen" in="rg" in2="blue-shifted" />
+    </filter>
+  </defs>
+</svg>
+
+<script>
+  let audioCtx: AudioContext | null = null;
+
+  function playGlitchSound() {
+    try {
+      const AudioContextClass =
+        window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      const now = audioCtx.currentTime;
+
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.1);
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.4));
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+
+      const bandpass = audioCtx.createBiquadFilter();
+      bandpass.type = "bandpass";
+      bandpass.frequency.setValueAtTime(1800, now);
+      bandpass.Q.setValueAtTime(2.5, now);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.06, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+      noise.connect(bandpass);
+      bandpass.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      noise.start(now);
+
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.07);
+
+      oscGain.gain.setValueAtTime(0.035, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    } catch {
+
+    }
+  }
+
+  document.addEventListener("astro:after-swap", () => {
+    const main = document.getElementById("main-content");
+    if (main) {
+      main.classList.remove("rgb-glitch-active");
+      void main.offsetWidth;
+      main.classList.add("rgb-glitch-active");
+    }
+    playGlitchSound();
+  });
+</script>
+
+
+
   <body
     class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
   >

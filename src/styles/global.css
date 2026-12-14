@@ -37,3 +37,35 @@
 :target {
   scroll-margin-block: 1rem;
 }
+
+.rgb-glitch-active {
+  animation: trueRgbGlitch 450ms steps(2, end) forwards;
+}
+
+@keyframes trueRgbGlitch {
+  0% {
+    filter: url(#rgb-glitch-filter);
+    transform: translateX(-6px);
+    clip-path: inset(12% 0 28% 0);
+  }
+  25% {
+    filter: url(#rgb-glitch-filter);
+    transform: translateX(7px);
+    clip-path: inset(40% 0 12% 0);
+  }
+  50% {
+    filter: url(#rgb-glitch-filter);
+    transform: translateX(-4px);
+    clip-path: inset(18% 0 35% 0);
+  }
+  75% {
+    filter: url(#rgb-glitch-filter);
+    transform: translateX(3px);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    filter: none;
+    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+}

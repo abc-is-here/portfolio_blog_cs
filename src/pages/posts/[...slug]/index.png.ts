@@ -172,13 +172,13 @@ export const GET: APIRoute = async ({ props, url }) => {
       embedFont: true,
       fonts: [
         {
-          name: "Google Sans Code",
+          name: "Plus Jakarta Sans",
           data: regularData,
           weight: 400,
           style: "normal",
         },
         {
-          name: "Google Sans Code",
+          name: "Plus Jakarta Sans",
           data: boldData,
           weight: 700,
           style: "normal",

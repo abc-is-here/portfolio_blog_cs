@@ -4,12 +4,10 @@ import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
 import Card from "@/components/Card.astro";
 import Footer from "@/components/Footer.astro";
 import Pagination from "@/components/Pagination.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
-import { useTranslations } from "@/i18n";
 import config from "@/config";
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -18,21 +16,34 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
-
-const locale = Astro.currentLocale ?? config.site.lang;
-const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.pages.postsTitle} | ${config.site.title}`}>
+<Layout title={`Weekly Logs & Write-Ups | ${config.site.title}`}>
   <Header />
 
   <Breadcrumb />
 
-  <Main pageTitle={t.pages.postsTitle} pageDesc={t.pages.postsDesc}>
-    <ul>
-      {page.data.map(data => <Card {...data} />)}
-    </ul>
-  </Main>
+  <main id="main-content" class="app-layout pb-4">
+
+    <section class="border-b border-border pb-6">
+      <div class="mb-2 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+        <span>// Archive &amp; Lab Notes</span>
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Weekly Logs &amp; Write-Ups
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed opacity-85 sm:text-base">
+        All blogs of my cybersecurity learnings, projects in the making, 
+        CTF walkthroughs, and random experiments.
+      </p>
+    </section>
+
+    <section class="mt-6">
+      <ul>
+        {page.data.map(data => <Card {...data} />)}
+      </ul>
+    </section>
+  </main>
 
   <Pagination {page} />
 

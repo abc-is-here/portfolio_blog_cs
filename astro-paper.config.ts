@@ -28,9 +28,9 @@ export default defineAstroPaperConfig({
     toc: true,
   },
   socials: [
-    { name: "github", url: "https://github.com" },
-    { name: "linkedin", url: "https://linkedin.com" },
-    { name: "mail", url: "mailto:YOUR_EMAIL@gmail.com" },
+    { name: "github", url: "https://github.com/abc-is-here" },
+    { name: "linkedin", url: "https://www.linkedin.com/in/abhay-gupta-ap408/" },
+    { name: "mail", url: "mailto:abhaygupta.hsj@gmail.com" },
   ],
   shareLinks: [
     { name: "whatsapp", url: "https://wa.me/?text=" },
