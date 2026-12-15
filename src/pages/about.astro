@@ -15,160 +15,431 @@ const { socials } = config;
   <Breadcrumb />
 
   <main id="main-content" class="app-layout pb-12">
-
-    <section class="border-b border-border pb-10">
-      <div class="mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+    <section class="border-border border-b pb-10">
+      <div
+        class="text-accent mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider uppercase"
+      >
         <span>// Me &amp; My experience</span>
       </div>
 
       <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl">
-        Game Dev. Singer. <span class="text-accent">Aspiring Ethical Hacker.</span>
+        Game Dev. Singer. <span class="text-accent"
+          >Aspiring Ethical Hacker.</span
+        >
       </h1>
 
-      <div class="mt-6 overflow-hidden rounded-xl border border-border bg-muted/40 shadow-sm">
-        <div class="flex items-center justify-between border-b border-border bg-muted/80 px-4 py-2.5">
+      <div
+        class="border-border bg-muted/40 mt-6 overflow-hidden rounded-xl border shadow-sm"
+      >
+        <div
+          class="border-border bg-muted/80 flex items-center justify-between border-b px-4 py-2.5"
+        >
           <div class="flex items-center gap-2">
             <span class="h-3 w-3 rounded-full bg-red-500/80"></span>
             <span class="h-3 w-3 rounded-full bg-yellow-500/80"></span>
             <span class="h-3 w-3 rounded-full bg-green-500/80"></span>
-            <span class="ml-2 font-mono text-xs opacity-75">user@abhay-codes:~</span>
+            <span class="ml-2 font-mono text-xs opacity-75"
+              >user@abhay-codes:~</span
+            >
           </div>
 
           <div class="flex gap-1.5 font-mono text-xs">
             <button
               type="button"
               data-cmd="whoami"
-              class="term-tab rounded bg-accent px-2 py-0.5 font-semibold text-accent-foreground transition"
+              class="term-tab bg-accent text-accent-foreground rounded px-2 py-0.5 font-semibold transition"
             >
               whoami
             </button>
             <button
               type="button"
               data-cmd="stack"
-              class="term-tab rounded border border-border px-2 py-0.5 opacity-80 transition hover:border-accent hover:text-accent"
+              class="term-tab border-border hover:border-accent hover:text-accent rounded border px-2 py-0.5 opacity-80 transition"
             >
               stack.sh
             </button>
             <button
               type="button"
               data-cmd="mission"
-              class="term-tab rounded border border-border px-2 py-0.5 opacity-80 transition hover:border-accent hover:text-accent"
+              class="term-tab border-border hover:border-accent hover:text-accent rounded border px-2 py-0.5 opacity-80 transition"
             >
               mission.txt
             </button>
           </div>
         </div>
 
-        <div class="min-h-41.25 p-5 font-mono text-xs leading-relaxed sm:text-sm">
-          <div class="flex items-center gap-2 text-accent">
+        <div
+          class="min-h-41.25 p-5 font-mono text-xs leading-relaxed sm:text-sm"
+        >
+          <div class="text-accent flex items-center gap-2">
             <span>$</span>
             <span id="term-command" class="font-semibold">cat whoami.json</span>
           </div>
-          <pre id="term-output" class="mt-3 whitespace-pre-wrap opacity-90"></pre>
+          <pre id="term-output" class="mt-3 whitespace-pre-wrap opacity-90">
+          </pre>
         </div>
       </div>
     </section>
 
-    <section class="border-b border-border py-10">
-      <div class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+    <section class="border-border border-b py-10">
+      <div
+        class="text-accent mb-2 font-mono text-xs font-semibold tracking-wider uppercase"
+      >
         // Technical Experience
       </div>
       <h2 class="text-2xl font-bold tracking-tight">What I Build With</h2>
       <p class="mt-1 text-sm opacity-80">
-        My background in building software and games gives me a systems level advantage to understand the working and build an approach to breaking and securing them.
+        My background in building software and games gives me a systems level
+        advantage to understand the working and build an approach to breaking
+        and securing them.
       </p>
 
       <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div class="group rounded-xl border border-border bg-muted/20 p-5 transition duration-200 hover:-translate-y-1 hover:border-accent/60">
+        <div
+          class="group border-border bg-muted/20 hover:border-accent/60 rounded-xl border p-5 transition duration-200 hover:-translate-y-1"
+        >
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-semibold text-accent">01 // AUTOMATION</span>
-            <span class="rounded bg-muted px-2 py-0.5 font-mono text-[11px]">Primary</span>
+            <span class="text-accent font-mono text-xs font-semibold"
+              >01 // AUTOMATION</span
+            >
+            <span class="bg-muted rounded px-2 py-0.5 font-mono text-[11px]"
+              >Primary</span
+            >
           </div>
-          <h3 class="mt-2 text-lg font-bold group-hover:text-accent">Python &amp; Security Tooling</h3>
+          <h3 class="group-hover:text-accent mt-2 text-lg font-bold">
+            Python &amp; Security Tooling
+          </h3>
           <p class="mt-1.5 text-sm leading-relaxed opacity-85">
-            Writing CLI scanners, HTTP header auditors, packet/log parsers, and exploit automation scripts.
+            Writing CLI scanners, HTTP header auditors, packet/log parsers, and
+            exploit automation scripts.
           </p>
         </div>
 
-        <div class="group rounded-xl border border-border bg-muted/20 p-5 transition duration-200 hover:-translate-y-1 hover:border-accent/60">
+        <div
+          class="group border-border bg-muted/20 hover:border-accent/60 rounded-xl border p-5 transition duration-200 hover:-translate-y-1"
+        >
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-semibold text-accent">02 // WEB ARCHITECTURE</span>
-            <span class="rounded bg-muted px-2 py-0.5 font-mono text-[11px]">Full-Stack</span>
+            <span class="text-accent font-mono text-xs font-semibold"
+              >02 // WEB ARCHITECTURE</span
+            >
+            <span class="bg-muted rounded px-2 py-0.5 font-mono text-[11px]"
+              >Full-Stack</span
+            >
           </div>
-          <h3 class="mt-2 text-lg font-bold group-hover:text-accent">Web Development &amp; AppSec</h3>
+          <h3 class="group-hover:text-accent mt-2 text-lg font-bold">
+            Web Development &amp; AppSec
+          </h3>
           <p class="mt-1.5 text-sm leading-relaxed opacity-85">
-            Building modern sites with Astro, SvelteKit, and JS/TS—and testing OWASP Top 10 flaws like XSS, IDOR, and SQLi.
+            Building modern sites with Astro, SvelteKit, and JS/TS—and testing
+            OWASP Top 10 flaws like XSS, IDOR, and SQLi.
           </p>
         </div>
 
-        <div class="group rounded-xl border border-border bg-muted/20 p-5 transition duration-200 hover:-translate-y-1 hover:border-accent/60">
+        <div
+          class="group border-border bg-muted/20 hover:border-accent/60 rounded-xl border p-5 transition duration-200 hover:-translate-y-1"
+        >
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-semibold text-accent">03 // GAME SYSTEMS</span>
-            <span class="rounded bg-muted px-2 py-0.5 font-mono text-[11px]">GDScript / Shaders</span>
+            <span class="text-accent font-mono text-xs font-semibold"
+              >03 // GAME SYSTEMS</span
+            >
+            <span class="bg-muted rounded px-2 py-0.5 font-mono text-[11px]"
+              >GDScript / Shaders</span
+            >
           </div>
-          <h3 class="mt-2 text-lg font-bold group-hover:text-accent">Godot Engine Development</h3>
+          <h3 class="group-hover:text-accent mt-2 text-lg font-bold">
+            Godot Engine Development
+          </h3>
           <p class="mt-1.5 text-sm leading-relaxed opacity-85">
-            Creating 2D/3D games and custom shaders. Exploring client-server anti-cheat, memory tampering, and .pck reverse engineering.
+            Creating 2D/3D games and custom shaders. Exploring client-server
+            anti-cheat, memory tampering, and .pck reverse engineering.
           </p>
         </div>
 
-        <div class="group rounded-xl border border-border bg-muted/20 p-5 transition duration-200 hover:-translate-y-1 hover:border-accent/60">
+        <div
+          class="group border-border bg-muted/20 hover:border-accent/60 rounded-xl border p-5 transition duration-200 hover:-translate-y-1"
+        >
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-semibold text-accent">04 // ENVIRONMENTS</span>
-            <span class="rounded bg-muted px-2 py-0.5 font-mono text-[11px]">CLI &amp; Labs</span>
+            <span class="text-accent font-mono text-xs font-semibold"
+              >04 // ENVIRONMENTS</span
+            >
+            <span class="bg-muted rounded px-2 py-0.5 font-mono text-[11px]"
+              >CLI &amp; Labs</span
+            >
           </div>
-          <h3 class="mt-2 text-lg font-bold group-hover:text-accent">Linux, Networking &amp; CTFs</h3>
+          <h3 class="group-hover:text-accent mt-2 text-lg font-bold">
+            Linux, Networking &amp; CTFs
+          </h3>
           <p class="mt-1.5 text-sm leading-relaxed opacity-85">
-            Comfortable in Linux terminals, virtualized Kali labs, Nmap, Burp Suite, Wireshark, and PicoCTF challenges.
+            Comfortable in Linux terminals, virtualized Kali labs, Nmap, Burp
+            Suite, Wireshark, and PicoCTF challenges.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="border-b border-border py-10">
-      <div class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+    <section class="border-border border-b py-10">
+      <div
+        class="text-accent mb-2 font-mono text-xs font-semibold tracking-wider uppercase"
+      >
+        // Past Projects
+      </div>
+      <h2 class="text-2xl font-bold tracking-tight">Stuff I've built</h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed opacity-85 sm:text-base">
+        I've always been building stuff that leverages my creativity. From games
+        to evn an esoteric programming language, I've experimented with
+        everything. Even if challenging, I still find ways to make it work when
+        curiousity takes the better half of me.
+      </p>
+      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div
+          class="group border-border bg-muted/20 hover:border-accent/60 overflow-hidden rounded-xl border transition duration-200"
+        >
+          <img
+            src="/pro-imgs/pro-1.png"
+            alt="Junklang"
+            class="border-border aspect-video w-full border-b object-cover"
+          />
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-accent">Junklang</h3>
+            <p class="mt-1.5 text-sm leading-relaxed opacity-85">
+              An esoteric programming language themed with junk food terms.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 px-5 pt-2 pb-5">
+            <a
+              href="https://github.com/abc-is-here/JunkLangWeb"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border-border bg-background/60 hover:border-accent inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 font-mono text-xs font-medium transition"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://junklangweb.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-accent text-accent-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs font-semibold transition hover:opacity-80"
+            >
+              Check it out &rarr;
+            </a>
+          </div>
+        </div>
+        <div
+          class="group border-border bg-muted/20 hover:border-accent/60 overflow-hidden rounded-xl border transition duration-200"
+        >
+          <img
+            src="/pro-imgs/pro-9.png"
+            alt="Cavern's Edge"
+            class="border-border aspect-video w-full border-b object-cover"
+          />
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-accent">Cavern's Edge</h3>
+            <p class="mt-1.5 text-sm leading-relaxed opacity-85">
+              A subpixel platformer with cool shaders, made by yours truly in Godot!
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 px-5 pt-2 pb-5">
+            <a
+              href="https://github.com/abc-is-here/Cavern-s-edge"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border-border bg-background/60 hover:border-accent inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 font-mono text-xs font-medium transition"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://abc-hacker.itch.io/caverns-edge"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-accent text-accent-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs font-semibold transition hover:opacity-80"
+            >
+              Check it out &rarr;
+            </a>
+          </div>
+        </div>
+        <div
+          class="group border-border bg-muted/20 hover:border-accent/60 overflow-hidden rounded-xl border transition duration-200"
+        >
+          <img
+            src="/pro-imgs/pro-2.png"
+            alt="Retro Rewind"
+            class="border-border aspect-video w-full border-b object-cover"
+          />
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-accent">Retro Rewind</h3>
+            <p class="mt-1.5 text-sm leading-relaxed opacity-85">
+              A retro-styled website with easter eggs and cool animations made purely with HTML, CSS and JS.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 px-5 pt-2 pb-5">
+            <a
+              href="https://github.com/abc-is-here/retro-stuff"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border-border bg-background/60 hover:border-accent inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 font-mono text-xs font-medium transition"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://abc-is-here.github.io/retro-stuff/notindex.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-accent text-accent-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs font-semibold transition hover:opacity-80"
+            >
+              Check it out &rarr;
+            </a>
+          </div>
+        </div>
+        <div
+          class="group border-border bg-muted/20 hover:border-accent/60 overflow-hidden rounded-xl border transition duration-200"
+        >
+          <img
+            src="/pro-imgs/pro-3.png"
+            alt="Retro Roguelike"
+            class="border-border aspect-video w-full border-b object-cover"
+          />
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-accent">Retro Roguelike</h3>
+            <p class="mt-1.5 text-sm leading-relaxed opacity-85">
+              An infinite RPG retro, Atari kinda, game I built in Godot during my initial game dev days!
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 px-5 pt-2 pb-5">
+            <a
+              href="https://github.com/abc-is-here/retro-roguelike"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border-border bg-background/60 hover:border-accent inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 font-mono text-xs font-medium transition"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://abc-hacker.itch.io/retro-roguelike"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-accent text-accent-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs font-semibold transition hover:opacity-80"
+            >
+              Check it out &rarr;
+            </a>
+          </div>
+        </div>
+        <div
+          class="group border-border bg-muted/20 hover:border-accent/60 overflow-hidden rounded-xl border transition duration-200"
+        >
+          <img
+            src="/pro-imgs/pro-4.png"
+            alt="Simple Drawing App"
+            class="border-border aspect-video w-full border-b object-cover"
+          />
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-accent">Simple Drawing App</h3>
+            <p class="mt-1.5 text-sm leading-relaxed opacity-85">
+              Trust me, this drawing web app is better than photoshop, atleast it's free.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 px-5 pt-2 pb-5">
+            <a
+              href="https://github.com/abc-is-here/an-interactive-drawing-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="border-border bg-background/60 hover:border-accent inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 font-mono text-xs font-medium transition"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://abc-is-here.github.io/an-interactive-drawing-app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-accent text-accent-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-mono text-xs font-semibold transition hover:opacity-80"
+            >
+              Check it out &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center px-5 pt-2 pb-5 mt-8">
+        <a
+          href="https://github.com/abc-is-here"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-accent text-accent-foreground inline-flex items-center justify-center gap-1.5 rounded-lg px-8 py-4 font-mono text-xs font-semibold transition hover:opacity-80"
+        >
+          Find more stuff &rarr;
+        </a>
+      </div>
+    </section>
+
+    <section class="border-border border-b py-10">
+      <div
+        class="text-accent mb-2 font-mono text-xs font-semibold tracking-wider uppercase"
+      >
         // Active Roadmap
       </div>
       <h2 class="text-2xl font-bold tracking-tight">Why This Blog Exists</h2>
       <p class="mt-2 max-w-2xl text-sm leading-relaxed opacity-85 sm:text-base">
-        Every week, I publish technical write-ups covering the tools I build, the vulnerabilities I analyze, and the CTF challenges I solve—bridging my background in software and game development with practical cybersecurity.
+        Every week, I publish technical write-ups covering the tools I build,
+        the vulnerabilities I analyze, and the CTF challenges I solve—bridging
+        my background in software and game development with practical
+        cybersecurity.
       </p>
 
-      <div class="mt-6 space-y-3 border-l-2 border-accent/50 pl-5">
+      <div class="border-accent/50 mt-6 space-y-3 border-l-2 pl-5">
         <div class="relative">
-          <span class="absolute -left-6.75 top-1.5 h-3 w-3 rounded-full bg-accent"></span>
-          <div class="font-mono text-xs text-accent">PHASE 01 — CURRENT</div>
+          <span
+            class="bg-accent absolute top-1.5 -left-6.75 h-3 w-3 rounded-full"
+          ></span>
+          <div class="text-accent font-mono text-xs">PHASE 01 — CURRENT</div>
           <h3 class="font-bold">Web Exploitation &amp; Python Recon Tools</h3>
-          <p class="text-sm opacity-80">Building automated HTTP header/cookie auditors and solving PicoCTF &amp; PortSwigger web labs.</p>
+          <p class="text-sm opacity-80">
+            Building automated HTTP header/cookie auditors and solving PicoCTF
+            &amp; PortSwigger web labs.
+          </p>
         </div>
 
         <div class="relative pt-2">
-          <span class="absolute -left-6.75 top-3.5 h-3 w-3 rounded-full border-2 border-accent bg-background"></span>
-          <div class="font-mono text-xs text-accent">PHASE 02 — UPCOMING</div>
-          <h3 class="font-bold">Godot Game Security &amp; Reverse Engineering</h3>
-          <p class="text-sm opacity-80">Analyzing packet manipulation, save-file tampering, and binary decompilation in custom Godot prototypes.</p>
+          <span
+            class="border-accent bg-background absolute top-3.5 -left-6.75 h-3 w-3 rounded-full border-2"
+          ></span>
+          <div class="text-accent font-mono text-xs">PHASE 02 — UPCOMING</div>
+          <h3 class="font-bold">
+            Godot Game Security &amp; Reverse Engineering
+          </h3>
+          <p class="text-sm opacity-80">
+            Analyzing packet manipulation, save-file tampering, and binary
+            decompilation in custom Godot prototypes.
+          </p>
         </div>
 
         <div class="relative pt-2">
-          <span class="absolute -left-6.75 top-3.5 h-3 w-3 rounded-full border-2 border-accent bg-background"></span>
-          <div class="font-mono text-xs text-accent">PHASE 03 — ONGOING</div>
-          <h3 class="font-bold">Competitive CTFs &amp; Vulnerability Research</h3>
-          <p class="text-sm opacity-80">Participating in weekend CTFtime competitions and responsible vulnerability disclosures.</p>
+          <span
+            class="border-accent bg-background absolute top-3.5 -left-6.75 h-3 w-3 rounded-full border-2"
+          ></span>
+          <div class="text-accent font-mono text-xs">PHASE 03 — ONGOING</div>
+          <h3 class="font-bold">
+            Competitive CTFs &amp; Vulnerability Research
+          </h3>
+          <p class="text-sm opacity-80">
+            Participating in weekend CTFtime competitions and responsible
+            vulnerability disclosures.
+          </p>
         </div>
       </div>
     </section>
 
     <section class="pt-8">
-      <div class="flex flex-col justify-between gap-4 rounded-xl border border-border bg-muted/30 p-6 sm:flex-row sm:items-center">
+      <div
+        class="border-border bg-muted/30 flex flex-col justify-between gap-4 rounded-xl border p-6 sm:flex-row sm:items-center"
+      >
         <div>
           <h2 class="text-lg font-bold">Follow the Weekly Progress</h2>
           <p class="mt-1 text-sm opacity-80">
-            Check out my latest CTF write-ups and security scripts, or connect on LinkedIN.
+            Check out my latest CTF write-ups and security scripts, or connect
+            on LinkedIN.
           </p>
         </div>
         <a
           href="/posts"
-          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
+          class="bg-accent text-accent-foreground inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:opacity-90"
         >
           Explore Posts
           <IconArrowRight class="inline-block size-4 rtl:-rotate-180" />
